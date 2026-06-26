@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ОренЗапчасть — Регистрация</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #0a1628; color: #e0e8ff; min-height: 100vh; display: flex; flex-direction: column; }
+a { text-decoration: none; color: inherit; }
+
+nav { position: fixed; top: 0; width: 100%; background: rgba(10,22,40,0.95); backdrop-filter: blur(15px); z-index: 1000; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1e3a5f; }
+.logo { font-size: 28px; font-weight: 900; color: #4fc3f7; text-shadow: 0 0 20px rgba(79,195,247,0.5); letter-spacing: 2px; }
+.nav-links { display: flex; gap: 30px; list-style: none; }
+.nav-links a { color: #90caf9; font-weight: 600; transition: 0.3s; position: relative; }
+.nav-links a:hover { color: #4fc3f7; }
+.nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #4fc3f7; transition: 0.3s; }
+.nav-links a:hover::after { width: 100%; }
+
+.auth-container { flex: 1; display: flex; align-items: center; justify-content: center; padding: 120px 20px 60px; position: relative; }
+.auth-container::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, rgba(79,195,247,0.05) 0%, transparent 70%); pointer-events: none; }
+
+.auth-card { background: linear-gradient(145deg, #0d2137, #1a3a5c); padding: 50px; border-radius: 25px; border: 2px solid #1e3a5f; width: 100%; max-width: 500px; box-shadow: 0 25px 50px rgba(0,0,0,0.4); position: relative; overflow: hidden; }
+.auth-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: linear-gradient(90deg, #1976d2, #4fc3f7); }
+.auth-card h1 { font-size: 36px; color: #4fc3f7; text-align: center; margin-bottom: 10px; text-shadow: 0 0 20px rgba(79,195,247,0.3); }
+.auth-subtitle { text-align: center; color: #90caf9; margin-bottom: 35px; font-size: 16px; }
+
+.form-group { margin-bottom: 22px; position: relative; }
+.form-group label { display: block; color: #90caf9; margin-bottom: 10px; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+.form-group input { width: 100%; padding: 16px 20px; background: #0a1628; border: 2px solid #1e3a5f; border-radius: 12px; color: #fff; font-size: 16px; transition: 0.3s; }
+.form-group input:focus { outline: none; border-color: #4fc3f7; box-shadow: 0 0 20px rgba(79,195,247,0.15); }
+.form-group input::placeholder { color: #5a7a9a; }
+
+.input-icon { position: absolute; right: 18px; top: 46px; color: #5a7a9a; font-size: 20px; }
+
+.error-msg { color: #ef5350; font-size: 13px; margin-top: 8px; display: none; align-items: center; gap: 5px; }
+.error-msg.show { display: flex; }
+
+.auth-btn { width: 100%; background: linear-gradient(135deg, #1976d2, #4fc3f7); color: white; border: none; padding: 18px; border-radius: 12px; font-size: 18px; font-weight: 700; cursor: pointer; transition: 0.3s; margin-top: 10px; position: relative; overflow: hidden; }
+.auth-btn:hover { box-shadow: 0 15px 35px rgba(25,118,210,0.5); transform: translateY(-2px); }
+.auth-btn::after { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent); transform: rotate(45deg); transition: 0.5s; }
+.auth-btn:hover::after { left: 100%; }
+
+.auth-footer { text-align: center; margin-top: 30px; color: #90caf9; }
+.auth-footer a { color: #4fc3f7; font-weight: 700; transition: 0.3s; }
+.auth-footer a:hover { text-shadow: 0 0 10px rgba(79,195,247,0.5); }
+
+.terms { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 20px; color: #90caf9; font-size: 14px; line-height: 1.5; }
+.terms input { width: 18px; height: 18px; accent-color: #4fc3f7; cursor: pointer; margin-top: 2px; flex-shrink: 0; }
+.terms a { color: #4fc3f7; }
+
+.strength-bar { height: 4px; background: #1e3a5f; border-radius: 2px; margin-top: 8px; overflow: hidden; }
+.strength-fill { height: 100%; width: 0; border-radius: 2px; transition: 0.3s; }
+.strength-fill.weak { width: 33%; background: #ef5350; }
+.strength-fill.medium { width: 66%; background: #ffa726; }
+.strength-fill.strong { width: 100%; background: #66bb6a; }
+
+.success-overlay { position: fixed; inset: 0; background: rgba(10,22,40,0.95); display: none; align-items: center; justify-content: center; z-index: 3000; flex-direction: column; }
+.success-overlay.show { display: flex; }
+.success-overlay h2 { font-size: 48px; color: #4fc3f7; margin-bottom: 20px; animation: pulse 1.5s infinite; }
+.success-overlay p { color: #90caf9; font-size: 20px; }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+footer { background: #050d1a; padding: 40px 50px 20px; border-top: 2px solid #1e3a5f; }
+.footer-bottom { text-align: center; color: #5a7a9a; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">⚙️ ОРЕНЗАПЧАСТЬ</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Главная</a></li>
+    <li><a href="catalog.html">Каталог</a></li>
+    <li><a href="about.html">О нас</a></li>
+    <li><a href="contacts.html">Контакты</a></li>
+    <li><a href="cart.html">Корзина 🛒</a></li>
+    <li><a href="login.html">Вход</a></li>
+    <li><a href="register.html">Регистрация</a></li>
+  </ul>
+</nav>
+
+<div class="auth-container">
+  <div class="auth-card">
+    <h1>📝 Регистрация</h1>
+    <p class="auth-subtitle">Создайте новый аккаунт</p>
+    
+    <form id="registerForm" onsubmit="return handleRegister(event)">
+      <div class="form-group">
+        <label>Имя и фамилия</label>
+        <input type="text" id="regName" required placeholder="Иван Иванов" minlength="2">
+        <span class="input-icon">👤</span>
+        <div class="error-msg" id="nameError">⚠ Введите имя (минимум 2 символа)</div>
+      </div>
+      
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="regEmail" required placeholder="email@example.com">
+        <span class="input-icon">✉️</span>
+        <div class="error-msg" id="regEmailError">⚠ Введите корректный email</div>
+      </div>
+      
+      <div class="form-group">
+        <label>Телефон</label>
+        <input type="tel" id="regPhone" required placeholder="+7 (912) 345-67-89">
+        <span class="input-icon">📱</span>
+        <div class="error-msg" id="phoneError">⚠ Формат: +7 (XXX) XXX-XX-XX</div>
+      </div>
+      
+      <div class="form-group">
+        <label>Пароль</label>
+        <input type="password" id="regPassword" required placeholder="Минимум 6 символов" minlength="6" oninput="checkStrength()">
+        <span class="input-icon">🔒</span>
+        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+        <div class="error-msg" id="regPassError">⚠ Пароль должен быть не менее 6 символов</div>
+      </div>
+      
+      <div class="form-group">
+        <label>Подтвердите пароль</label>
+        <input type="password" id="regConfirm" required placeholder="Повторите пароль">
+        <span class="input-icon">🔐</span>
+        <div class="error-msg" id="confirmError">⚠ Пароли не совпадают</div>
+      </div>
+      
+      <label class="terms">
+        <input type="checkbox" id="agreeTerms" required>
+        <span>Я согласен с <a href="#">условиями использования</a> и <a href="#">политикой конфиденциальности</a></span>
+      </label>
+      
+      <button type="submit" class="auth-btn">Создать аккаунт →</button>
+    </form>
+    
+    <div class="auth-footer">
+      <p>Уже есть аккаунт? <a href="login.html">Войти</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="success-overlay" id="successOverlay">
+  <h2>✓ Успешно!</h2>
+  <p>Аккаунт создан. Перенаправляем...</p>
+</div>
+
+<footer>
+  <div class="footer-bottom">
+    <p>© 2026 ОренЗапчасть. Все права защищены.</p>
+  </div>
+</footer>
+
+<script>
+function checkStrength() {
+  const pass = document.getElementById('regPassword').value;
+  const fill = document.getElementById('strengthFill');
+  fill.className = 'strength-fill';
+  
+  if (pass.length >= 8 && /[A-Z]/.test(pass) && /[0-9]/.test(pass) && /[^A-Za-z0-9]/.test(pass)) {
+    fill.classList.add('strong');
+  } else if (pass.length >= 6 && (/[A-Z]/.test(pass) || /[0-9]/.test(pass))) {
+    fill.classList.add('medium');
+  } else if (pass.length > 0) {
+    fill.classList.add('weak');
+  }
+}
+
+function handleRegister(e) {
+  e.preventDefault();
+  
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const password = document.getElementById('regPassword').value;
+  const confirm = document.getElementById('regConfirm').value;
+  
+  // Сброс ошибок
+  document.querySelectorAll('.error-msg').forEach(el => el.classList.remove('show'));
+  document.querySelectorAll('input').forEach(el => el.style.borderColor = '#1e3a5f');
+  
+  let valid = true;
+  
+  // Валидация имени
+  if (name.length < 2) {
+    document.getElementById('nameError').classList.add('show');
+    document.getElementById('regName').style.borderColor = '#ef5350';
+    valid = false;
+  }
+  
+  // Валидация email
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    document.getElementById('regEmailError').classList.add('show');
+    document.getElementById('regEmail').style.borderColor = '#ef5350';
+    valid = false;
+  }
+  
+  // Валидация телефона
+  const phoneRegex = /^\+7\s?\(?\d{3}\)?\s?\d{3}[-.]?\d{2}[-.]?\d{2}$/;
+  if (!phoneRegex.test(phone)) {
+    document.getElementById('phoneError').classList.add('show');
+    document.getElementById('regPhone').style.borderColor = '#ef5350';
+    valid = false;
+  }
+  
+  // Валидация пароля
+  if (password.length < 6) {
+    document.getElementById('regPassError').classList.add('show');
+    document.getElementById('regPassword').style.borderColor = '#ef5350';
+    valid = false;
+  }
+  
+  // Совпадение паролей
+  if (password !== confirm) {
+    document.getElementById('confirmError').classList.add('show');
+    document.getElementById('regConfirm').style.borderColor = '#ef5350';
+    valid = false;
+  }
+  
+  if (!valid) return false;
+  
+  // Проверка существующего email
+  const users = JSON.parse(localStorage.getItem('users') || '[]');
+  if (users.find(u => u.email === email)) {
+    alert('❌ Пользователь с таким email уже существует. Используйте другой email или войдите.');
+    document.getElementById('regEmail').style.borderColor = '#ef5350';
+    return false;
+  }
+  
+  // Сохранение пользователя
+  const newUser = { name, email, phone, password, id: Date.now() };
+  users.push(newUser);
+  localStorage.setItem('users', JSON.stringify(users));
+  localStorage.setItem('currentUser', JSON.stringify(newUser));
+  
+  // Успех
+  document.getElementById('successOverlay').classList.add('show');
+  setTimeout(() => {
+    window.location.href = 'catalog.html';
+  }, 2000);
+  
+  return false;
+}
+</script>
+</body>
+</html>

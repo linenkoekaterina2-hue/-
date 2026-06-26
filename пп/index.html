@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ОренЗапчасть — Главная</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #0a1628; color: #e0e8ff; overflow-x: hidden; }
+a { text-decoration: none; color: inherit; }
+
+/* Навигация */
+nav { position: fixed; top: 0; width: 100%; background: rgba(10,22,40,0.95); backdrop-filter: blur(15px); z-index: 1000; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1e3a5f; }
+.logo { font-size: 28px; font-weight: 900; color: #4fc3f7; text-shadow: 0 0 20px rgba(79,195,247,0.5); letter-spacing: 2px; }
+.nav-links { display: flex; gap: 30px; list-style: none; }
+.nav-links a { color: #90caf9; font-weight: 600; transition: 0.3s; position: relative; }
+.nav-links a:hover { color: #4fc3f7; text-shadow: 0 0 10px rgba(79,195,247,0.8); }
+.nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #4fc3f7; transition: 0.3s; }
+.nav-links a:hover::after { width: 100%; }
+.user-info { display: flex; align-items: center; gap: 15px; }
+#userName { color: #4fc3f7; font-weight: 700; }
+.logout-btn { background: #c62828; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 600; transition: 0.3s; }
+.logout-btn:hover { background: #e53935; box-shadow: 0 0 15px rgba(229,57,53,0.5); }
+
+/* Hero с параллаксом */
+.hero { height: 100vh; background: linear-gradient(rgba(10,22,40,0.7), rgba(10,22,40,0.9)), url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1920') center/cover fixed; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 30% 50%, rgba(79,195,247,0.1) 0%, transparent 50%); }
+.hero h1 { font-size: 72px; font-weight: 900; color: #fff; text-shadow: 0 0 40px rgba(79,195,247,0.6); margin-bottom: 20px; animation: fadeInUp 1s ease; }
+.hero p { font-size: 24px; color: #90caf9; margin-bottom: 40px; animation: fadeInUp 1s ease 0.3s both; }
+.cta-btn { background: linear-gradient(135deg, #1976d2, #4fc3f7); color: white; padding: 18px 50px; border-radius: 50px; font-size: 20px; font-weight: 700; border: none; cursor: pointer; box-shadow: 0 10px 30px rgba(25,118,210,0.4); transition: 0.3s; animation: fadeInUp 1s ease 0.6s both; }
+.cta-btn:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(25,118,210,0.6); }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Секции */
+.section { padding: 100px 50px; max-width: 1400px; margin: 0 auto; }
+.section-title { font-size: 42px; font-weight: 800; color: #4fc3f7; text-align: center; margin-bottom: 60px; position: relative; }
+.section-title::after { content: ''; position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background: linear-gradient(90deg, #1976d2, #4fc3f7); border-radius: 2px; }
+
+/* Категории */
+.categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+.cat-card { background: linear-gradient(145deg, #0d2137, #1a3a5c); border-radius: 20px; padding: 40px 30px; text-align: center; border: 1px solid #1e3a5f; transition: 0.4s; cursor: pointer; position: relative; overflow: hidden; }
+.cat-card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(79,195,247,0.1) 0%, transparent 70%); opacity: 0; transition: 0.4s; }
+.cat-card:hover::before { opacity: 1; }
+.cat-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(25,118,210,0.3); border-color: #4fc3f7; }
+.cat-icon { font-size: 48px; margin-bottom: 20px; }
+.cat-card h3 { font-size: 22px; color: #fff; margin-bottom: 10px; }
+.cat-card p { color: #90caf9; font-size: 14px; }
+
+/* Параллакс секция */
+.parallax-section { height: 400px; background: url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1920') center/cover fixed; display: flex; align-items: center; justify-content: center; position: relative; }
+.parallax-section::after { content: ''; position: absolute; inset: 0; background: rgba(10,22,40,0.8); }
+.parallax-content { position: relative; z-index: 1; text-align: center; }
+.parallax-content h2 { font-size: 48px; color: #fff; text-shadow: 0 0 30px rgba(79,195,247,0.5); }
+
+/* Преимущества */
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-top: 40px; }
+.feature { text-align: center; padding: 30px; }
+.feature .num { font-size: 48px; font-weight: 900; color: #1976d2; text-shadow: 0 0 20px rgba(25,118,210,0.5); }
+.feature h3 { font-size: 20px; color: #fff; margin: 15px 0; }
+.feature p { color: #90caf9; }
+
+/* Футер */
+footer { background: #050d1a; padding: 60px 50px 30px; border-top: 2px solid #1e3a5f; }
+.footer-content { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+.footer-col h3 { color: #4fc3f7; margin-bottom: 20px; font-size: 20px; }
+.footer-col p, .footer-col a { color: #90caf9; line-height: 2; display: block; transition: 0.3s; }
+.footer-col a:hover { color: #4fc3f7; padding-left: 10px; }
+.footer-bottom { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #1e3a5f; color: #5a7a9a; }
+
+/* Плавающие частицы */
+.particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.particle { position: absolute; width: 4px; height: 4px; background: rgba(79,195,247,0.5); border-radius: 50%; animation: float 15s infinite; }
+@keyframes float { 0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; } }
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<nav>
+  <div class="logo">⚙️ ОРЕНЗАПЧАСТЬ</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Главная</a></li>
+    <li><a href="catalog.html">Каталог</a></li>
+    <li><a href="about.html">О нас</a></li>
+    <li><a href="contacts.html">Контакты</a></li>
+    <li><a href="cart.html">Корзина 🛒</a></li>
+    <li class="auth-link"><a href="login.html">Вход</a></li>
+    <li class="auth-link"><a href="register.html">Регистрация</a></li>
+  </ul>
+  <div class="user-info" id="userInfo" style="display:none;">
+    <span id="userName"></span>
+    <button class="logout-btn" onclick="logout()">Выйти</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>ОРЕНЗАПЧАСТЬ</h1>
+  <p>Лучшие автозапчасти в Оренбурге по лучшим ценам</p>
+  <a href="catalog.html"><button class="cta-btn">В каталог →</button></a>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Категории товаров</h2>
+  <div class="categories">
+    <div class="cat-card" onclick="location.href='catalog.html'">
+      <div class="cat-icon">🔧</div>
+      <h3>Двигатель</h3>
+      <p>Поршни, кольца, вкладыши, прокладки</p>
+    </div>
+    <div class="cat-card" onclick="location.href='catalog.html'">
+      <div class="cat-icon">⚡</div>
+      <h3>Электрика</h3>
+      <p>Генераторы, стартеры, свечи, провода</p>
+    </div>
+    <div class="cat-card" onclick="location.href='catalog.html'">
+      <div class="cat-icon">🛑</div>
+      <h3>Тормоза</h3>
+      <p>Колодки, диски, цилиндры, тросы</p>
+    </div>
+    <div class="cat-card" onclick="location.href='catalog.html'">
+      <div class="cat-icon">🔩</div>
+      <h3>Подвеска</h3>
+      <p>Амортизаторы, шаровые, рычаги</p>
+    </div>
+  </div>
+</section>
+
+<div class="parallax-section">
+  <div class="parallax-content">
+    <h2>Более 50 000 запчастей в наличии</h2>
+  </div>
+</div>
+
+<section class="section">
+  <h2 class="section-title">Почему выбирают нас</h2>
+  <div class="features">
+    <div class="feature">
+      <div class="num">01</div>
+      <h3>Оригинальные запчасти</h3>
+      <p>Только сертифицированная продукция от проверенных поставщиков</p>
+    </div>
+    <div class="feature">
+      <div class="num">02</div>
+      <h3>Быстрая доставка</h3>
+      <p>Доставка по Оренбургу в день заказа</p>
+    </div>
+    <div class="feature">
+      <div class="num">03</div>
+      <h3>Низкие цены</h3>
+      <p>Цены ниже рыночных на 15-20%</p>
+    </div>
+    <div class="feature">
+      <div class="num">04</div>
+      <h3>Гарантия качества</h3>
+      <p>Гарантия на все товары до 2 лет</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-col">
+      <h3>ОренЗапчасть</h3>
+      <p>Оренбург, проезд Автоматики, 12/11</p>
+      <p>Тел: +7 (3532) 44-55-66</p>
+      <p>Email: info@orenzap.ru</p>
+    </div>
+    <div class="footer-col">
+      <h3>Навигация</h3>
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="about.html">О нас</a>
+      <a href="contacts.html">Контакты</a>
+    </div>
+    <div class="footer-col">
+      <h3>Режим работы</h3>
+      <p>Пн-Пт: 9:00 - 20:00</p>
+      <p>Сб: 9:00 - 18:00</p>
+      <p>Вс: 10:00 - 16:00</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 ОренЗапчасть. Все права защищены.</p>
+  </div>
+</footer>
+
+<script>
+// Проверка авторизации
+function checkAuth() {
+  const user = JSON.parse(localStorage.getItem('currentUser'));
+  if (user) {
+    document.getElementById('userInfo').style.display = 'flex';
+    document.getElementById('userName').textContent = '👤 ' + user.name;
+    // Hide login/register links when authenticated
+    document.querySelectorAll('.auth-link').forEach(el => el.style.display = 'none');
+  }
+}
+function logout() {
+  localStorage.removeItem('currentUser');
+  location.reload();
+}
+checkAuth();
+
+// Частицы
+const particlesContainer = document.getElementById('particles');
+for (let i = 0; i < 30; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random() * 100 + '%';
+  p.style.animationDelay = Math.random() * 15 + 's';
+  p.style.animationDuration = (10 + Math.random() * 10) + 's';
+  particlesContainer.appendChild(p);
+}
+</script>
+</body>
+</html>

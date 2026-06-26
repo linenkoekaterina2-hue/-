@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ОренЗапчасть — Каталог</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #0a1628; color: #e0e8ff; }
+a { text-decoration: none; color: inherit; }
+
+nav { position: fixed; top: 0; width: 100%; background: rgba(10,22,40,0.95); backdrop-filter: blur(15px); z-index: 1000; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1e3a5f; }
+.logo { font-size: 28px; font-weight: 900; color: #4fc3f7; text-shadow: 0 0 20px rgba(79,195,247,0.5); letter-spacing: 2px; }
+.nav-links { display: flex; gap: 30px; list-style: none; }
+.nav-links a { color: #90caf9; font-weight: 600; transition: 0.3s; position: relative; }
+.nav-links a:hover { color: #4fc3f7; }
+.nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #4fc3f7; transition: 0.3s; }
+.nav-links a:hover::after { width: 100%; }
+.user-info { display: flex; align-items: center; gap: 15px; }
+#userName { color: #4fc3f7; font-weight: 700; }
+.logout-btn { background: #c62828; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 600; }
+.logout-btn:hover { background: #e53935; }
+
+.page-header { margin-top: 80px; padding: 60px 50px; background: linear-gradient(135deg, #0d2137, #1a3a5c); text-align: center; }
+.page-header h1 { font-size: 48px; color: #4fc3f7; text-shadow: 0 0 20px rgba(79,195,247,0.4); }
+
+.catalog-section { padding: 60px 50px; max-width: 1400px; margin: 0 auto; }
+.filters { display: flex; gap: 20px; margin-bottom: 40px; flex-wrap: wrap; justify-content: center; }
+.filter-btn { background: #1a3a5c; color: #90caf9; border: 1px solid #1e3a5f; padding: 12px 30px; border-radius: 30px; cursor: pointer; font-weight: 600; transition: 0.3s; }
+.filter-btn:hover, .filter-btn.active { background: #1976d2; color: white; border-color: #4fc3f7; box-shadow: 0 0 20px rgba(25,118,210,0.4); }
+
+.products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; }
+.product-card { background: linear-gradient(145deg, #0d2137, #1a3a5c); border-radius: 20px; overflow: hidden; border: 1px solid #1e3a5f; transition: 0.4s; position: relative; }
+.product-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(25,118,210,0.3); border-color: #4fc3f7; }
+.product-img { width: 100%; height: 220px; object-fit: cover; }
+.product-info { padding: 25px; }
+.product-info h3 { font-size: 20px; color: #fff; margin-bottom: 10px; }
+.product-info .category { color: #4fc3f7; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+.product-info .price { font-size: 28px; font-weight: 900; color: #4fc3f7; margin: 15px 0; }
+.product-info .price span { font-size: 16px; color: #90caf9; }
+.add-to-cart { width: 100%; background: linear-gradient(135deg, #1976d2, #4fc3f7); color: white; border: none; padding: 15px; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+.add-to-cart:hover { box-shadow: 0 10px 25px rgba(25,118,210,0.5); transform: scale(1.02); }
+.add-to-cart:disabled { background: #555; cursor: not-allowed; transform: none; }
+
+.toast { position: fixed; bottom: 30px; right: 30px; background: #2e7d32; color: white; padding: 20px 30px; border-radius: 15px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,0.4); transform: translateX(400px); transition: 0.4s; z-index: 2000; }
+.toast.show { transform: translateX(0); }
+
+footer { background: #050d1a; padding: 60px 50px 30px; border-top: 2px solid #1e3a5f; margin-top: 80px; }
+.footer-content { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+.footer-col h3 { color: #4fc3f7; margin-bottom: 20px; }
+.footer-col p, .footer-col a { color: #90caf9; line-height: 2; display: block; }
+.footer-bottom { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #1e3a5f; color: #5a7a9a; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">⚙️ ОРЕНЗАПЧАСТЬ</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Главная</a></li>
+    <li><a href="catalog.html">Каталог</a></li>
+    <li><a href="about.html">О нас</a></li>
+    <li><a href="contacts.html">Контакты</a></li>
+    <li><a href="cart.html">Корзина 🛒</a></li>
+    <li class="auth-link"><a href="login.html">Вход</a></li>
+    <li class="auth-link"><a href="register.html">Регистрация</a></li>
+  </ul>
+  <div class="user-info" id="userInfo" style="display:none;">
+    <span id="userName"></span>
+    <button class="logout-btn" onclick="logout()">Выйти</button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>Каталог запчастей</h1>
+</div>
+
+<section class="catalog-section">
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterProducts('all')">Все</button>
+    <button class="filter-btn" onclick="filterProducts('engine')">Двигатель</button>
+    <button class="filter-btn" onclick="filterProducts('electric')">Электрика</button>
+    <button class="filter-btn" onclick="filterProducts('brakes')">Тормоза</button>
+    <button class="filter-btn" onclick="filterProducts('suspension')">Подвеска</button>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<div class="toast" id="toast">✓ Добавлено в корзину!</div>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-col">
+      <h3>ОренЗапчасть</h3>
+      <p>Оренбург, проезд Автоматики, 12/11</p>
+      <p>Тел: +7 (3532) 44-55-66</p>
+    </div>
+    <div class="footer-col">
+      <h3>Навигация</h3>
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="about.html">О нас</a>
+      <a href="contacts.html">Контакты</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 ОренЗапчасть. Все права защищены.</p>
+  </div>
+</footer>
+
+<script>
+const products = [
+  { id: 1, name: 'Свеча зажигания NGK BKR6E', category: 'electric', price: 450, img: 'https://kimi-web-img.moonshot.cn/img/m.media-amazon.com/147110abd48721e237ed1c2034afe31b07336388.jpg' },
+  { id: 2, name: 'Тормозные колодки Brembo', category: 'brakes', price: 3200, img: 'https://kimi-web-img.moonshot.cn/img/www.bremboparts.com/54ded40a00cdc8108b444552e8cfa7888fd25d86' },
+  { id: 3, name: 'Амортизатор KYB Excel-G', category: 'suspension', price: 4800, img: 'https://kimi-web-img.moonshot.cn/img/kyb-europe.com/66174b2b484c381fe2d3b37b4ea97d8c7e02b588.jpg' },
+  { id: 4, name: 'Поршень двигателя 82.5 мм', category: 'engine', price: 1200, img: 'https://kimi-web-img.moonshot.cn/img/i.ebayimg.com/e40a623060fe7c5f0acc85e5c743ba145ab00669.jpg' },
+  { id: 5, name: 'Генератор Bosch 120A', category: 'electric', price: 8500, img: 'https://kimi-web-img.moonshot.cn/img/www.boschautoparts.com/b85410fa30d8c2cb41f4ffc540c5d9b47394299b' },
+  { id: 6, name: 'Тормозной диск ATE 280мм', category: 'brakes', price: 2100, img: 'https://kimi-web-img.moonshot.cn/img/www.ate-brakes.com/d88517f981b050e18e8713b6022be994bade63ce.jpg' },
+  { id: 7, name: 'Шаровая опора Lemförder', category: 'suspension', price: 1800, img: 'https://kimi-web-img.moonshot.cn/img/m.media-amazon.com/67a1b64725373e1b67800abccd6b8524b3d3cc77.jpg' },
+  { id: 8, name: 'Комплект прокладок ELRING', category: 'engine', price: 3500, img: 'https://kimi-web-img.moonshot.cn/img/mossmotors.com/20e4a231a5793371e4ece73d2e819bd430afff6e.jpg' },
+  { id: 9, name: 'Стартер Valeo D6RA', category: 'electric', price: 12000, img: 'https://kimi-web-img.moonshot.cn/img/www.valeo.com/f1254358d2db2f799acbdcb59fc603e7f9cb44fa.png' }
+];
+
+let currentFilter = 'all';
+
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  const filtered = currentFilter === 'all' ? products : products.filter(p => p.category === currentFilter);
+  const isLoggedIn = !!localStorage.getItem('currentUser');
+  
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card">
+      <img src="${p.img}" class="product-img" alt="${p.name}">
+      <div class="product-info">
+        <div class="category">${getCategoryName(p.category)}</div>
+        <h3>${p.name}</h3>
+        <div class="price">${p.price.toLocaleString()} <span>₽</span></div>
+        <button class="add-to-cart" onclick="addToCart(${p.id})" ${!isLoggedIn ? 'disabled title="Войдите, чтобы добавлять в корзину"' : ''}>
+          ${isLoggedIn ? '🛒 В корзину' : '🔒 Войдите для покупки'}
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function getCategoryName(cat) {
+  const names = { engine: 'Двигатель', electric: 'Электрика', brakes: 'Тормоза', suspension: 'Подвеска' };
+  return names[cat] || cat;
+}
+
+function filterProducts(cat) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  renderProducts();
+}
+
+function addToCart(id) {
+  const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(item => item.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ ...product, qty: 1 });
+  }
+  localStorage.setItem('cart', JSON.stringify(cart));
+  showToast();
+}
+
+function showToast() {
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+function checkAuth() {
+  const user = JSON.parse(localStorage.getItem('currentUser'));
+  if (user) {
+    document.getElementById('userInfo').style.display = 'flex';
+    document.getElementById('userName').textContent = '👤 ' + user.name;
+    // Hide login/register links when authenticated
+    document.querySelectorAll('.auth-link').forEach(el => el.style.display = 'none');
+  }
+}
+function logout() {
+  localStorage.removeItem('currentUser');
+  location.reload();
+}
+
+checkAuth();
+renderProducts();
+</script>
+</body>
+</html>
